@@ -1,149 +1,66 @@
-Adaptive Neighbor Selection in Decentralized Federated Learning
-Overview
+# Adaptive Neighbor Selection in Decentralized Federated Learning
 
-This repository presents Phase 1 of an ongoing research project focused on enhancing Decentralized Federated Learning (DFL) systems through adaptive intelligence at the framework level.
+![Status](https://img.shields.io/badge/Status-Phase%201%20Complete-success)
+![Python](https://img.shields.io/badge/Python-3.8%2B-blue)
+![Focus](https://img.shields.io/badge/Focus-Decentralized%20AI-orange)
 
-The work extends the Fedstellar decentralized federated learning framework by introducing an Adaptive Neighbor Selection mechanism, which enables nodes to autonomously evaluate and prune unreliable peers during training. This improves network stability, robustness, and learning reliability under realistic non-ideal conditions.
+## 📖 Overview
+This repository presents **Phase 1** of an ongoing research project focused on enhancing **Decentralized Federated Learning (DFL)** systems through adaptive intelligence.
 
-Motivation
+The work extends the **Fedstellar** framework by introducing an **Adaptive Neighbor Selection mechanism**. This enables nodes to autonomously evaluate and prune unreliable peers during training, improving network stability, robustness, and learning reliability under realistic non-ideal conditions.
 
+---
+
+## 🚀 Motivation
 In real-world decentralized federated learning environments:
+* **Data is Heterogeneous:** Clients have non-IID data distributions.
+* **Reliability Varies:** Some nodes may be slow, noisy, or faulty.
+* **Conditions Fluctuate:** Network connectivity changes dynamically.
 
-Clients have heterogeneous data distributions (non-IID data)
+**The Problem:** Most existing DFL frameworks use static neighbor selection, assuming all nodes are equally reliable. This leads to training instability and sensitivity to poisoning attacks.
 
-Some nodes may be unreliable, slow, noisy, or faulty
+**🔍 Research Gap Addressed:**
+> *The lack of autonomous, adaptive neighbor selection mechanisms in decentralized federated learning frameworks.*
 
-Network conditions vary dynamically
+---
 
-However, most existing DFL frameworks:
+## 💡 Contribution (Phase 1)
+This phase implements and validates an **Adaptive Neighbor Selection module** with the following capabilities:
 
-Use static neighbor selection
+### ✅ Key Features Implemented
+- [x] **Real-time Monitoring:** Nodes track neighbor performance metrics (e.g., Loss, CPU).
+- [x] **Autonomous Pruning:** Automatically cuts connections to "bad" nodes (High Loss).
+- [x] **Decentralized Logic:** No central server is required for decision-making.
+- [x] **Privacy Preserving:** Decisions are made on metadata, not raw data.
 
-Assume all nodes are equally reliable
+### 🛠️ Technical Changes
+* Extended node-level logic in `fedstellar/node.py` to evaluate peer quality.
+* Introduced adaptive thresholds: `if neighbor_loss > threshold: disconnect()`.
+* Integrated pruning actions directly into the heartbeat protocol.
 
-Lack adaptive decision-making during training
+---
 
-This can lead to:
+## ⚙️ How It Works
+The adaptive mechanism follows a continuous **Listen-Evaluate-Act** cycle:
 
-Instability in training
+1.  **Monitor:** Each node maintains a list of connected neighbors and receives periodic heartbeats.
+2.  **Evaluate:** The node analyzes the `loss` metric reported by each neighbor.
+3.  **Decide:**
+    * **Good Neighbor:** Keep connection.
+    * **Bad Neighbor:** If `loss > 0.8` (configurable), mark as unreliable.
+4.  **Act:** The connection is autonomously **pruned**. The node continues training with a cleaner, more reliable neighborhood.
 
-Degraded model performance
+---
 
-Sensitivity to faulty or malicious nodes
-
-🔍 Research Gap Addressed (Phase 1)
-
-Lack of adaptive neighbor selection mechanisms in decentralized federated learning frameworks.
-
-Contribution (Phase 1)
-
-This phase implements and validates an Adaptive Neighbor Selection module with the following features:
-
-✅ Key Features Implemented
-
-Real-time monitoring of neighbor performance metrics (e.g., loss)
-
-Automatic identification of underperforming / unreliable nodes
-
-Autonomous pruning of bad neighbors without centralized control
-
-Fully decentralized decision-making
-
-No access to raw data (privacy preserved)
-
-✅ What Changed in Fedstellar
-
-Extended node-level logic to evaluate peer quality
-
-Introduced decision thresholds based on observed loss
-
-Integrated pruning actions directly into node behavior
-
-Added verification through logs and isolated logic testing
-
-This work extends Fedstellar — it does not replace it.
-
-How Adaptive Neighbor Selection Works
-
-Each node maintains a list of connected neighbors
-
-During training, nodes receive periodic signals (e.g., heartbeats / updates)
-
-Each signal is evaluated using performance metrics such as:
-
-Training loss
-
-If a neighbor’s loss exceeds a predefined threshold:
-
-The neighbor is marked as unreliable
-
-The connection is pruned autonomously
-
-Training continues with a more stable and reliable neighborhood
-
-This allows the system to self-organize and adapt to changing conditions.
-
-Why This Matters
-
-Improves robustness in decentralized FL
-
-Mitigates the impact of noisy or faulty clients
-
-Handles realistic non-IID and heterogeneous environments
-
-Maintains privacy by avoiding raw data sharing
-
-Provides a foundation for further adaptive mechanisms
-
-Repository Structure (Phase 1)
+## 📂 Repository Structure
+```text
 .
-├── docs/                # Project and framework documentation
-├── app/                 # Application layer and configuration
-├── fedstellar/          # Core Fedstellar framework (extended)
-│   └── node.py          # Adaptive neighbor selection logic integrated here
-├── scripts/             # Deployment and verification scripts
-├── experiments/         # Logs and validation outputs
-├── README.md
+├── docs/                 # Project and framework documentation
+├── app/                  # Application layer and configuration
+├── fedstellar/           # Core Fedstellar framework (Extended)
+│   ├── node.py           # 🧠 ADAPTIVE LOGIC (Neighbor Selection)
+│   └── ...
+├── scripts/              # Deployment and automation scripts
+├── verify_logic.py       # Unit test for adaptive algorithm verification
+├── README.md             # Project documentation
 └── LICENSE
-
-Validation
-
-The adaptive logic was verified using:
-
-Controlled experiments with unreliable (high-loss) nodes
-
-Log-based evidence showing automatic pruning behavior
-
-Isolated logic testing independent of network conditions
-
-This confirms that:
-
-If the system observes high loss from a neighbor, the adaptive logic will reliably cut the connection.
-
-Current Status
-
-✅ Phase 1 complete: Adaptive Neighbor Selection
-
-🔄 Phase 2 (planned): Adaptive aggregation frequency
-
-🔄 Phase 3 (planned): Adaptive aggregation strategy
-
-Future Work
-
-Quantifying data heterogeneity severity
-
-Adaptive aggregation strategies (weighted aggregation)
-
-Resource-aware aggregation frequency
-
-Full adaptive decentralized FL framework
-
-Experimental evaluation on heterogeneous datasets
-
-Acknowledgements
-
-This work is based on the Fedstellar decentralized federated learning framework and is developed as part of a research internship under academic guidance. Contributions are made with the goal of extending the framework toward adaptive and robust decentralized learning.
-
-Keywords
-
-Federated Learning, Decentralized Federated Learning, Adaptive Systems, Non-IID Data, Robust Learning, Distributed Machine Learning, Fedstellar
